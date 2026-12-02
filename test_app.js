@@ -46,7 +46,7 @@ const FULL = new Function(dataSrc + ';return {GRAMMATICA, FRASI, GRAM_TABLES, SO
 const GRAM = FULL.GRAMMATICA, FRASI = FULL.FRASI, GTAB = FULL.GRAM_TABLES, SOST = FULL.SOSTANTIVI, DETTI = FULL.DETTI;
 
 ok(GRAM.length===108, 'GRAMMATICA dovrebbe avere 108 schede, ne ha '+GRAM.length);
-ok(verSrc.includes('"v62"'), 'version.js non e a v62');
+ok(verSrc.includes('"v63"'), 'version.js non e a v63');
 
 // campi obbligatori e bilinguismo grammatica
 GRAM.forEach(g=>{
@@ -255,6 +255,15 @@ EXT.forEach(t => {
   });
 });
 ok(EXT.some(t=>t.id==='finali' && t.items.length>=12), 'esercizi: manca l argomento um…zu / damit (finali)');
+// v63: argomenti nuovi (spunti Wordwall BSK B2) e Nomen-Verb-Verbindungen ampliato
+['dprefix','konn2','folge','sonst','adjwb','adjprep','partadj'].forEach(id => {
+  const t = EXT.find(x => x.id === id);
+  ok(t && t.items.length >= 9, 'v63: manca o incompleto l argomento '+id);
+  if(t) t.cards.forEach(c => ok(GRAM.some(g => g.de === c), 'v63: '+id+' punta a una scheda che non esiste: '+c));
+});
+ok(EXT.find(x => x.id === 'nvv').items.length >= 22, 'v63: nvv dovrebbe avere almeno 22 esercizi');
+{ const ids = EXT.flatMap(t => t.items.map(i => i.id)); ok(new Set(ids).size === ids.length, 'esercizi: id duplicati'); }
+ok(GRAM.find(g => g.de === 'Trennbare und untrennbare Vorsilben').rows.length === 9, 'v63: Vorsilben deve avere 9 righe');
 // v40: esercizi d'esame telc, raggruppati nella sezione TELC
 ['telc_sb','telc_brief','telc_sprechen'].forEach(id => {
   const t = EXT.find(x => x.id === id);
