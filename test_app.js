@@ -45,8 +45,8 @@ const VERBI=arr('VERBI'), AGG=arr('AGGETTIVI');
 const FULL = new Function(dataSrc + ';return {GRAMMATICA, FRASI, GRAM_TABLES, SOSTANTIVI, DETTI, VERBI};')();
 const GRAM = FULL.GRAMMATICA, FRASI = FULL.FRASI, GTAB = FULL.GRAM_TABLES, SOST = FULL.SOSTANTIVI, DETTI = FULL.DETTI;
 
-ok(GRAM.length===108, 'GRAMMATICA dovrebbe avere 108 schede, ne ha '+GRAM.length);
-ok(verSrc.includes('"v63"'), 'version.js non e a v63');
+ok(GRAM.length===109, 'GRAMMATICA dovrebbe avere 109 schede, ne ha '+GRAM.length);
+ok(verSrc.includes('"v64"'), 'version.js non e a v64');
 
 // campi obbligatori e bilinguismo grammatica
 GRAM.forEach(g=>{
@@ -108,7 +108,7 @@ Object.entries(BIG).forEach(([k,p])=>ok(Number.isInteger(p)&&p>=1&&p<=54, 'BIGNA
 const big2Src = appSrc.match(/const BIGNAMI_B2_PAGES = (\{[\s\S]*?\n\});/)[1];
 const BIG2 = eval('('+big2Src+')');
 Object.keys(BIG2).forEach(k=>ok(titoli.has(k), 'BIGNAMI_B2_PAGES: la chiave "'+k+'" non corrisponde a nessuna scheda'));
-Object.entries(BIG2).forEach(([k,p])=>ok(Number.isInteger(p)&&p>=2&&p<=35, 'BIGNAMI_B2_PAGES: pagina fuori range per "'+k+'" ('+p+')'));
+Object.entries(BIG2).forEach(([k,p])=>ok(Number.isInteger(p)&&p>=2&&p<=36, 'BIGNAMI_B2_PAGES: pagina fuori range per "'+k+'" ('+p+')'));
 const swSrc2 = fs.readFileSync(path.join(__dirname,'sw.js'),'utf8');
 ok(swSrc2.includes('Grammatica_Tedesca_B2_Bignami.pdf') && swSrc2.includes('German_Grammar_B2_Bignami_EN.pdf'), 'sw.js: PDF B2 non in precache');
 
@@ -263,7 +263,24 @@ ok(EXT.some(t=>t.id==='finali' && t.items.length>=12), 'esercizi: manca l argome
 });
 ok(EXT.find(x => x.id === 'nvv').items.length >= 22, 'v63: nvv dovrebbe avere almeno 22 esercizi');
 { const ids = EXT.flatMap(t => t.items.map(i => i.id)); ok(new Set(ids).size === ids.length, 'esercizi: id duplicati'); }
-ok(GRAM.find(g => g.de === 'Trennbare und untrennbare Vorsilben').rows.length === 9, 'v63: Vorsilben deve avere 9 righe');
+ok(GRAM.find(g => g.de === 'Trennbare und untrennbare Vorsilben').rows.length === 11, 'v64: Vorsilben deve avere 11 righe');
+
+// v64: slide B2.2 — verbi con prefisso, aggettivi -bar/-abel/-lich, Redemittel, appendice B2
+['umfahren','durchsuchen','durchatmen','überkochen','überlegen','umarmen','wiederholen','hintergehen','verkürzen','besuchen','bestellen',
+ 'aufräumen','abholen','einschlafen','aufwachen','entwickeln','erreichen','zerstören','aussuchen','absuchen','untersuchen','herunterladen']
+  .forEach(v => ok(VERBI.some(x => x.inf === v), 'v64: manca il verbo '+v));
+['lösbar','essbar','trinkbar','akzeptabel','reparabel','diskutabel','variabel','profitabel','erträglich','unerträglich','verständlich','leserlich','unerklärlich']
+  .forEach(a => ok(AGG.some(x => x.de === a), 'v64: manca l aggettivo '+a));
+['das Großraumbüro','die Gleichberechtigung','die Spende'].forEach(n => ok(SOST.some(x => x.de === n), 'v64: manca il sostantivo '+n));
+ok(!FRASI.some(f => f[0].includes('hat noch gefehlt')), 'v64: la frase «hat noch gefehlt» doveva diventare «war noch nicht so klar»');
+ok(FRASI.some(f => f[0] === 'Ich wüsste gern, warum …'), 'v64: mancano le frasi Nachfragen');
+{ const r = GRAM.find(g => g.de === 'Redemittel: Präsentation, Feedback, Nachfragen');
+  ok(r && r.rows.length === 8, 'v64: scheda Redemittel mancante o incompleta');
+  ok(BIG2['Redemittel: Präsentation, Feedback, Nachfragen'] === 36, 'v64: Redemittel deve stare a p. 36 del Bignami B2'); }
+ok(!GRAM.find(g => g.de === 'Trennbare und untrennbare Vorsilben').rows.some(r => r[0].includes('quasi sempre inseparabili')), 'v64: riga über-/unter- non corretta');
+{ const dp = EXT.find(x => x.id === 'dprefix'), pz = EXT.find(x => x.id === 'passersatz');
+  ok(dp && dp.items.some(i => i.id === 'vp20'), 'v64: mancano gli esercizi vp15-vp20');
+  ok(pz && pz.items.some(i => i.id === 'pz13'), 'v64: mancano gli esercizi pz11-pz13'); }
 // v40: esercizi d'esame telc, raggruppati nella sezione TELC
 ['telc_sb','telc_brief','telc_sprechen'].forEach(id => {
   const t = EXT.find(x => x.id === id);

@@ -132,7 +132,9 @@ const BIGNAMI_PAGES = {
   "Passiversatzformen — lässt sich, ist zu, -bar": 39,
   "Relativsätze mit wer, wem, wen — Wer …, (der) …": 6,
   "Irreale Wünsche und Vergleiche — wenn … doch nur, als ob": 38,
-  "Satzumformung — Präposition, Nebensatz oder Verbindungsadverb": 22
+  "Satzumformung — Präposition, Nebensatz oder Verbindungsadverb": 22,
+  /* v64 — pagina "madre" nel B1: la lettera telc (comunicazione) */
+  "Redemittel: Präsentation, Feedback, Nachfragen": 53
 };
 
 /* ---------- BIGNAMI B2 (dalla v33) ----------
@@ -178,10 +180,13 @@ const BIGNAMI_B2_PAGES = {
   "Modalpartikeln — denn, eigentlich, doch, ja, aber, wohl": 33,
   "Das Wort eigentlich — Adverb oder Modalpartikel": 33,
   "also · so — Folge und Vergleich": 34,
-  "Modalwörter — vielleicht, hoffentlich, leider": 35
+  "Modalwörter — vielleicht, hoffentlich, leider": 35,
+  /* v64 — Appendice: AP1 Redemittel (p. 36) */
+  "Redemittel: Präsentation, Feedback, Nachfragen": 36
 };
-/* Sezioni del B2 (v61): A verbi (2-11) · B frase (12-23) · C preposizioni (24-30) · D parole (31-35) */
-function bignamiB2Section(p){ return p <= 11 ? "B2A" : p <= 23 ? "B2B" : p <= 30 ? "B2C" : "B2D"; }
+/* Sezioni del B2 (v61): A verbi (2-11) · B frase (12-23) · C preposizioni (24-30) · D parole (31-35) · v64: AP appendice (36) */
+/* v64: + Appendice (36) */
+function bignamiB2Section(p){ return p <= 11 ? "B2A" : p <= 23 ? "B2B" : p <= 30 ? "B2C" : p <= 35 ? "B2D" : "B2AP"; }
 function bignamiPageOf(e){ return BIGNAMI_B2_PAGES[e.de] || BIGNAMI_PAGES[e.de] || 99; }
 
 /* ---------- SEZIONI DEL BIGNAMI (A-F) ----------
@@ -200,7 +205,7 @@ function bignamiSection(e){
   if(p <= 47) return "F";
   return "AP";
 }
-const SEC_ORDER = ["A","B","C","D","E","F","AP", "B2A","B2B","B2C","B2D", "TELC"];
+const SEC_ORDER = ["A","B","C","D","E","F","AP", "B2A","B2B","B2C","B2D","B2AP", "TELC"];
 const SEC_LABELS = {
   A: { it: "I casi e i pronomi",            en: "Cases and pronouns" },
   B: { it: "Preposizioni e verbi",          en: "Prepositions and verbs" },
@@ -213,10 +218,11 @@ const SEC_LABELS = {
   B2B: { it: "B2 · Struttura della frase",  en: "B2 · Sentence structure" },
   B2C: { it: "B2 · Preposizioni e reggenze", en: "B2 · Prepositions and patterns" },
   B2D: { it: "B2 · Parole e particelle",    en: "B2 · Words and particles" },
+  B2AP:{ it: "B2 · Appendice",              en: "B2 · Appendix" },
   TELC:{ it: "Esame telc B1 · B2",          en: "telc exam B1 · B2" }
 };
 /* Sigla mostrata nella barra di sezione (B2A → "B2·A") */
-const SEC_CODE = { B2A: "B2·A", B2B: "B2·B", B2C: "B2·C", B2D: "B2·D", TELC: "telc" };
+const SEC_CODE = { B2A: "B2·A", B2B: "B2·B", B2C: "B2·C", B2D: "B2·D", B2AP: "B2·AP", TELC: "telc" };
 /* Colore di sezione come nel PDF: A/E navy, B/F teal, C arancio, D prugna, Appendice ardesia */
 const SEC_COLOR = { A: "a", B: "b", C: "c", D: "d", E: "a", F: "b", AP: "ap",
-                    B2A: "a", B2B: "b", B2C: "c", B2D: "d", TELC: "c" };
+                    B2A: "a", B2B: "b", B2C: "c", B2D: "d", B2AP: "ap", TELC: "c" };
