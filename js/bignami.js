@@ -134,7 +134,9 @@ const BIGNAMI_PAGES = {
   "Irreale Wünsche und Vergleiche — wenn … doch nur, als ob": 38,
   "Satzumformung — Präposition, Nebensatz oder Verbindungsadverb": 22,
   /* v64 — pagina "madre" nel B1: la lettera telc (comunicazione) */
-  "Redemittel: Präsentation, Feedback, Nachfragen": 53
+  "Redemittel: Präsentation, Feedback, Nachfragen": 53,
+  /* v65 — pagina "madre" nel B1: Konjunktiv II / I */
+  "Modus und Tempo — Indikativ, Konjunktiv I, Konjunktiv II": 38
 };
 
 /* ---------- BIGNAMI B2 (dalla v33) ----------
@@ -182,9 +184,11 @@ const BIGNAMI_B2_PAGES = {
   "also · so — Folge und Vergleich": 34,
   "Modalwörter — vielleicht, hoffentlich, leider": 35,
   /* v64 — Appendice: AP1 Redemittel (p. 36) */
-  "Redemittel: Präsentation, Feedback, Nachfragen": 36
+  "Redemittel: Präsentation, Feedback, Nachfragen": 36,
+  /* v65 — Appendice: AP2 Modus und Tempo (p. 37) */
+  "Modus und Tempo — Indikativ, Konjunktiv I, Konjunktiv II": 37
 };
-/* Sezioni del B2 (v61): A verbi (2-11) · B frase (12-23) · C preposizioni (24-30) · D parole (31-35) · v64: AP appendice (36) */
+/* Sezioni del B2 (v61): A verbi (2-11) · B frase (12-23) · C preposizioni (24-30) · D parole (31-35) · v64: AP appendice (36) · v65: AP2 (37) */
 /* v64: + Appendice (36) */
 function bignamiB2Section(p){ return p <= 11 ? "B2A" : p <= 23 ? "B2B" : p <= 30 ? "B2C" : p <= 35 ? "B2D" : "B2AP"; }
 function bignamiPageOf(e){ return BIGNAMI_B2_PAGES[e.de] || BIGNAMI_PAGES[e.de] || 99; }

@@ -2677,5 +2677,34 @@ const GRAMMATICA = [
     enEx:[
       ["In meiner Präsentation geht es um das Großraumbüro. Der Vortrag besteht aus drei Teilen.", "My presentation is about the open-plan office. The talk consists of three parts."],
       ["Den Aspekt Lärm hast du gut erklärt, aber vielleicht könnte man mehr Beispiele nennen.", "You explained the noise aspect well, but maybe you could give more examples."],
-      ["Verstehe ich Sie richtig, dass Großraumbüros die Kommunikationswege verkürzen?", "Do I understand you correctly that open-plan offices shorten communication channels?"]]}
+      ["Verstehe ich Sie richtig, dass Großraumbüros die Kommunikationswege verkürzen?", "Do I understand you correctly that open-plan offices shorten communication channels?"]]},
+  /* v65 — Bignami B2 Appendice (p. 37): Konjunktiv ≠ congiuntivo */
+  {de:"Modus und Tempo — Indikativ, Konjunktiv I, Konjunktiv II",
+    it:"Konjunktiv non vuol dire congiuntivo: modo, tempo e cosa cambia rispetto all'italiano",
+    en:"Konjunktiv vs English: mood, tense and what changes",
+    cat:"tempi verbali",
+    rows:[
+      ["_Modo_ e _tempo_: due etichette", [["er *ist* · er *sei* · er *wäre*", "Indikativ · Konjunktiv I · Konjunktiv II — tutti al Präsens"]], "«_Präsens_» da solo = _Indikativ Präsens_, il presente normale. Come in italiano: _è_ (indicativo) e _sia_ (congiuntivo) sono tutti e due presenti."],
+      ["★ Congiuntivo italiano → _Indikativ_ tedesco", [["Ich glaube, dass er krank *ist*.", "Penso che sia malato."], ["Ich will, dass du *kommst*.", "Voglio che tu venga."], ["Obwohl es *regnet*, …", "Sebbene piova, …"]], "Dopo _glauben, denken, hoffen, wollen_ e dopo _obwohl, bevor, damit_ il tedesco usa l'indicativo."],
+      ["★ _Konjunktiv I_ = condizionale giornalistico", [["Laut Polizei *sei* der Dieb geflohen.", "Secondo la polizia il ladro sarebbe fuggito."]], "Riporta le parole di altri senza confermarle."],
+      ["★ Niente concordanza dei tempi", [["Er sagt, er *sei* müde.", "Dice che è stanco."], ["Er sagte, er *sei* müde.", "Ha detto che era stanco."]], "In italiano il tempo cambia (_è_ → _era_), in tedesco no: il _Konjunktiv I_ dice «lo afferma lui», non il tempo."],
+      ["_Konjunktiv II_ = congiuntivo imperfetto + condizionale", [["Wenn ich Zeit *hätte*, *würde* ich kommen.", "Se avessi tempo, verrei."]], "Sembra un passato (_hätte, wäre_), ma parla del presente."],
+      ["Usi fissi del _Konjunktiv I_", [["Es *lebe* der König!", "Viva il re!"], ["Gott *sei* Dank!", "Grazie a Dio!"], ["Man *nehme* 200 g Mehl.", "Si prendano 200 g di farina."]], "Formule, ricette e istruzioni: come il nostro congiuntivo esortativo."]],
+    enRows:[
+      ["_Mood_ and _tense_: two labels", [["er *ist* · er *sei* · er *wäre*", "Indikativ · Konjunktiv I · Konjunktiv II — all in the Präsens"]], "«_Präsens_» on its own = _Indikativ Präsens_, the normal present. The mood changes, the tense stays the same."],
+      ["★ No _Konjunktiv_ after opinions and wishes", [["Ich glaube, dass er krank *ist*.", "I think he's ill."], ["Ich will, dass du *kommst*.", "I want you to come."], ["Obwohl es *regnet*, …", "Although it's raining, …"]], "After _glauben, denken, hoffen, wollen_ and after _obwohl, bevor, damit_ German uses the indicative."],
+      ["★ _Konjunktiv I_ = «reportedly», «allegedly»", [["Laut Polizei *sei* der Dieb geflohen.", "According to the police, the thief (allegedly) fled."]], "It reports other people's words without confirming them."],
+      ["★ No backshift", [["Er sagt, er *sei* müde.", "He says he is tired."], ["Er sagte, er *sei* müde.", "He said he was tired."]], "English shifts the tense (_is_ → _was_), German doesn't: the _Konjunktiv I_ says «that's his claim», not the time."],
+      ["_Konjunktiv II_ = «would», «if I were»", [["Wenn ich Zeit *hätte*, *würde* ich kommen.", "If I had time, I would come."]], "It looks past (_hätte, wäre_), but it talks about the present."],
+      ["Fixed uses of _Konjunktiv I_", [["Es *lebe* der König!", "Long live the king!"], ["Gott *sei* Dank!", "Thank God!"], ["Man *nehme* 200 g Mehl.", "Take 200 g of flour."]], "Set phrases, recipes and instructions."]],
+    note:"_Konjunktiv_ non vuol dire «congiuntivo»: il tedesco lo usa molto meno dell'italiano.\nIl _Konjunktiv I_ riporta le parole di altri (come il condizionale giornalistico), il _Konjunktiv II_ serve per ipotesi, desideri e cortesia (come «se fosse … sarebbe»).\nForme ed esempi: schede «Konjunktiv I — die indirekte Rede» e «Konjunktiv II — die Fallen».",
+    enNote:"_Konjunktiv_ is a mood, not a tense, and German uses it less than you might think.\n_Konjunktiv I_ reports other people's words (like «reportedly»), _Konjunktiv II_ is for hypotheses, wishes and politeness (like «would», «if I were»).\nForms and examples: cards «Konjunktiv I — die indirekte Rede» and «Konjunktiv II — die Fallen».",
+    ex:[
+      ["Laut Polizei sei der Dieb mit dem Auto geflohen.", "Secondo la polizia il ladro sarebbe fuggito in auto."],
+      ["Ich hoffe, dass es dir bald besser geht.", "Spero che tu stia meglio presto."],
+      ["Wenn ich mehr Zeit hätte, würde ich öfter lesen.", "Se avessi più tempo, leggerei più spesso."]],
+    enEx:[
+      ["Laut Polizei sei der Dieb mit dem Auto geflohen.", "According to the police, the thief fled by car."],
+      ["Ich hoffe, dass es dir bald besser geht.", "I hope you feel better soon."],
+      ["Wenn ich mehr Zeit hätte, würde ich öfter lesen.", "If I had more time, I would read more often."]]}
 ];
