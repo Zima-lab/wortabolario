@@ -45,8 +45,8 @@ const VERBI=arr('VERBI'), AGG=arr('AGGETTIVI');
 const FULL = new Function(dataSrc + ';return {GRAMMATICA, FRASI, GRAM_TABLES, SOSTANTIVI, DETTI, VERBI};')();
 const GRAM = FULL.GRAMMATICA, FRASI = FULL.FRASI, GTAB = FULL.GRAM_TABLES, SOST = FULL.SOSTANTIVI, DETTI = FULL.DETTI;
 
-ok(GRAM.length===109, 'GRAMMATICA dovrebbe avere 109 schede, ne ha '+GRAM.length);
-ok(verSrc.includes('"v64"'), 'version.js non e a v64');
+ok(GRAM.length===110, 'GRAMMATICA dovrebbe avere 110 schede, ne ha '+GRAM.length);
+ok(verSrc.includes('"v66"'), 'version.js non e a v66');
 
 // campi obbligatori e bilinguismo grammatica
 GRAM.forEach(g=>{
@@ -108,7 +108,7 @@ Object.entries(BIG).forEach(([k,p])=>ok(Number.isInteger(p)&&p>=1&&p<=54, 'BIGNA
 const big2Src = appSrc.match(/const BIGNAMI_B2_PAGES = (\{[\s\S]*?\n\});/)[1];
 const BIG2 = eval('('+big2Src+')');
 Object.keys(BIG2).forEach(k=>ok(titoli.has(k), 'BIGNAMI_B2_PAGES: la chiave "'+k+'" non corrisponde a nessuna scheda'));
-Object.entries(BIG2).forEach(([k,p])=>ok(Number.isInteger(p)&&p>=2&&p<=36, 'BIGNAMI_B2_PAGES: pagina fuori range per "'+k+'" ('+p+')'));
+Object.entries(BIG2).forEach(([k,p])=>ok(Number.isInteger(p)&&p>=2&&p<=37, 'BIGNAMI_B2_PAGES: pagina fuori range per "'+k+'" ('+p+')'));
 const swSrc2 = fs.readFileSync(path.join(__dirname,'sw.js'),'utf8');
 ok(swSrc2.includes('Grammatica_Tedesca_B2_Bignami.pdf') && swSrc2.includes('German_Grammar_B2_Bignami_EN.pdf'), 'sw.js: PDF B2 non in precache');
 
@@ -277,6 +277,15 @@ ok(FRASI.some(f => f[0] === 'Ich wüsste gern, warum …'), 'v64: mancano le fra
 { const r = GRAM.find(g => g.de === 'Redemittel: Präsentation, Feedback, Nachfragen');
   ok(r && r.rows.length === 8, 'v64: scheda Redemittel mancante o incompleta');
   ok(BIG2['Redemittel: Präsentation, Feedback, Nachfragen'] === 36, 'v64: Redemittel deve stare a p. 36 del Bignami B2'); }
+
+// v65: Konjunktiv ≠ congiuntivo (Bignami B2 AP2) + führen
+{ const m = GRAM.find(g => g.de === 'Modus und Tempo — Indikativ, Konjunktiv I, Konjunktiv II');
+  ok(m && m.rows.length === 6 && m.enRows.length === 6, 'v65: scheda Modus und Tempo mancante o incompleta');
+  ok(BIG2['Modus und Tempo — Indikativ, Konjunktiv I, Konjunktiv II'] === 37, 'v65: Modus und Tempo deve stare a p. 37 del Bignami B2'); }
+{ const f = VERBI.find(x => x.inf === 'führen');
+  ok(f && f.perf === 'hat geführt' && f.pra === 'führte', 'v65: manca il verbo führen o forme sbagliate'); }
+ok(SOST.some(x => x.de === 'das Telefongespräch'), 'v65: manca das Telefongespräch');
+ok((SOST.find(x => x.de === 'das Gespräch') || {}).note, 'v65: manca la nota su ein Gespräch führen');
 ok(!GRAM.find(g => g.de === 'Trennbare und untrennbare Vorsilben').rows.some(r => r[0].includes('quasi sempre inseparabili')), 'v64: riga über-/unter- non corretta');
 { const dp = EXT.find(x => x.id === 'dprefix'), pz = EXT.find(x => x.id === 'passersatz');
   ok(dp && dp.items.some(i => i.id === 'vp20'), 'v64: mancano gli esercizi vp15-vp20');
